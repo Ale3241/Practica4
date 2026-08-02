@@ -1,0 +1,27 @@
+name: Alerta NTFY
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  alerta:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ejecutar Hola Mundo
+        run: python integracion_continua.py
+
+      - name: Enviar notificación
+        run: |
+          curl -H "Title: Push realizado" \
+               -H "Priority: default" \
+               -d "Se realizó un push al repositorio ${{ github.repository }} por ${{ github.actor }}" \
+               https://ntfy.sh/devops-itla
